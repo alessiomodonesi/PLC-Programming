@@ -1,0 +1,22 @@
+﻿DATA_BLOCK "DB200"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT 
+      Static_1 : Int;
+      Static_2 : Int;
+      Static_3 : Int;
+      Static_4 : Int;
+      Static_5 : Int;
+      Static_6 : Int;
+      Static_7 : Int;
+      Static_8 : Int;
+      Static_9 : Int;
+      Static_10 : Int;
+      Static_11 : Int;
+   END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

@@ -1,0 +1,21 @@
+﻿DATA_BLOCK "DB100"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT 
+      Static_1 : Int;
+      Static_2 : Int;
+      Static_3 : Int;
+      Static_4 : Int;
+      Static_5 : Int;
+   END_STRUCT;
+
+
+BEGIN
+   Static_1 := 120;
+   Static_2 := 100;
+   Static_3 := 99;
+   Static_4 := 4;
+   Static_5 := 101;
+
+END_DATA_BLOCK
+

@@ -1,0 +1,44 @@
+﻿FUNCTION "FC6" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+
+BEGIN
+NETWORK
+TITLE = 
+// check consensus for transmission
+// -> both M100.0 & M100.1 =
+// -> transmission allowed
+      ON "Tag_10";
+      ON "Tag_11";
+      BEB;
+
+      AUF "DB6";
+      L P#0.0    ;// initialize merker byte index
+      T "Tag_12";
+
+      L 21     ;// set #merker byte to write
+CYCLE:      T "Tag_13"              ;// update #iterations
+
+// transfer data from MB to DBB6.DB...
+      L MB[ "Tag_12"];
+      T DBB[ "Tag_12"];
+
+// increment index
+      L "Tag_12";
+      L P#1.0;
+      +D;
+      T "Tag_12";
+
+// decrement #iterations and loop
+      L "Tag_13";
+      LOOP CYCLE;
+
+// use FC10 to send data
+      CALL "FC10"
+      (  "DB"                        := 6 , 
+         NUM                         := 21
+      );
+
+
+END_FUNCTION
+

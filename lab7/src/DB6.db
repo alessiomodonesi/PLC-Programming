@@ -1,0 +1,32 @@
+﻿DATA_BLOCK "DB6"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT 
+      Static_1 : Byte;
+      Static_2 : Byte;
+      Static_3 : Byte;
+      Static_4 : Byte;
+      Static_5 : Byte;
+      Static_6 : Byte;
+      Static_7 : Byte;
+      Static_8 : Byte;
+      Static_9 : Byte;
+      Static_10 : Byte;
+      Static_11 : Byte;
+      Static_12 : Byte;
+      Static_13 : Byte;
+      Static_14 : Byte;
+      Static_15 : Byte;
+      Static_16 : Byte;
+      Static_17 : Byte;
+      Static_18 : Byte;
+      Static_19 : Byte;
+      Static_20 : Byte;
+      Static_21 : Byte;
+   END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

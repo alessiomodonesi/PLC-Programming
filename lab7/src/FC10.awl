@@ -1,0 +1,14 @@
+﻿FUNCTION "FC10" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR_INPUT 
+      "DB" : Int;
+      NUM : Int;
+   END_VAR
+
+
+BEGIN
+NETWORK
+TITLE = 
+END_FUNCTION
+

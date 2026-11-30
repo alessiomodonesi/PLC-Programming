@@ -1,0 +1,58 @@
+﻿FUNCTION "FC5" : Void
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+
+BEGIN
+NETWORK
+TITLE = 
+      L P#0.0;
+      T "Tag_6"               ;// DB200 POINTER
+      T "Tag_5"               ;// DB100 POINTER
+
+// INITIALIZE TO ZERO THE # OF TRANSFERED WORDS
+      L 0;
+      T "Tag_7";
+
+      AUF "DB100";
+      L DBLG;
+      L 2;
+      /I;
+TRANS:      T "Tag_2"               ;// # OF WORDS IN DB100
+      L 100;
+      L DBW[ "Tag_5"];
+      <I                       ;// RLO = 1 IF 100 < WORD IN DB100 --> TRANSFER IN DB200
+      SPBN PASS;// IF WORD IN DB100 < 100 --> DON'T TRANSFER
+      AUF "DB200";
+// TRANSFER IN DB200
+      T DBW[ "Tag_6"];
+      L "Tag_6";
+      L P#2.0;
+      +D                       ;// INCREMENT DB200 WORD POINTER
+      T "Tag_6"              ;// UPDATE POINTER
+
+// INCREMENT THE # OF TRANSFERED WORDS
+      L "Tag_7";
+      L 1;
+      +I;
+      T "Tag_7";
+
+      AUF "DB100"             ;// OPEN DB100 FOR NEXT ITERATION
+PASS:      L "Tag_5";
+      L P#2.0;
+      +D                      ;// INCREMENT DB100 WORD POINTER FOR THE NEXT CHECK (NEXT ITERATION)
+      T "Tag_5";// UPDATE POINTER
+      L "Tag_2";// LOAD # OF ITERATION LEFT
+      LOOP TRANS              ;// LOAD # OF ITERATION - 1, COMPARE IT TO ZERO, IF IT'S NOT ZERO JUMP TO TRANS
+
+
+
+
+
+
+
+
+
+
+
+END_FUNCTION
+
