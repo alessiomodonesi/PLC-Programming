@@ -1,0 +1,108 @@
+﻿      U %M3.0            // if bit end of sequence = 1
+      BEB                // return
+      L %MB10;
+      L 0;
+      <>I                // check if the active step is step 1
+      SPB s2             // if not, then check step 2
+      CLR                // instructions necessary to make the timer work properly (this is a bug...)
+      L 0;
+      SV %T1;
+      UN %A0.0           // if step 1 active, command V1 (set output A 0.0, if not set yet...)
+      S %A0.0;
+      L S5T#1M40S        // load 100 seconds in Siemens time format
+      SV %T1             // start timer T1
+      L 30               // update step counter to check transitions t1-t4 in the next PLC cycle
+      T %MB10;
+      BEA                // return
+
+s2:   L %MB10;
+      L 10;
+      <>I                // check if the active step is step 2
+      SPB s3             // if not, then check step 3
+      CLR;
+      L 0                // instructions necessary to make the timer work properly (this is a bug...)
+      SV %T2;
+      UN %A0.1           // if step 2 active, command P (set output A 0.1, if not set yet...)
+      S %A0.1;
+      L S5T#1M40S        // load 100 seconds in Siemens time format
+      SV %T2             // start timer T2
+      L 40               // update step counter to check transitions t2-t5 in the next PLC cycle
+      T %MB10;
+      BEA;
+
+s3:   L %MB10;
+      L 20;
+      <>I                // check if the active step is step 3
+      SPB t1t4           // if not, then jump to transitions t1-t4
+      CLR                // instructions necessary to make the timer work properly (this is a bug...)
+      L 0;
+      SV %T3;
+      UN %A0.2           // if step 3 active, command V2 (set output A 0.2, if not set yet...)
+      S %A0.2;
+      L S5T#1M40S        // load 100 seconds in Siemens time format
+      SV %T3             // start timer T3
+      L 50               // update step counter to check transitions t3-t6 in the next PLC cycle
+      T %MB10;
+      BEA;
+
+t1t4: L %MB10;
+      L 30;
+      <>I                // check if the valid transitions are t1-t4
+      SPB t2t5           // if not, then jump to transitions t2-t5
+      UN %E0.0           // if V1 not yet open AND timer T1 still active
+      U %T1              // the command is in execution
+      BEB                // return
+      U %E0.0            // otherwise, if V1 open AND timer T1 still active, V1 has correctly reached the state
+      U %T1;
+      R %T1              // Reset timer T1 because no longer necessary
+      L 10               // update step counter to s2
+      T %MB10;
+      BEB;
+      L 60               // otherwise, V1 has not reached the state in time (time-out)
+      T %MB10            // update step counter to 60 (s4: recovery procedure)
+      BEA                // return
+
+t2t5: L %MB10            // check if the valid transitions are t2-t5
+      L 40;
+      <>I                // if not, then jump to transitions t3-t6
+      SPB t3t6;
+      UN %E0.1           // if P not yet ON open AND timer T2 still active
+      U %T2              // the command is in execution
+      BEB                // return
+      U %E0.1            // otherwise, if P ON AND timer T2 still active, P has correctly reached the state
+      U %T2;
+      R %T2              // Reset timer T2 because no longer necessary
+      L 20               // update step counter to s3
+      T %MB10;
+      BEB;
+      L 60               // otherwise, P has not reached the state in time (time-out)
+      T %MB10            // update step counter to 60 (s4: recovery procedure)
+      BEA;
+
+t3t6: L 50               // check if the valid transitions are t3-t6
+      L %MB10;
+      <>I;
+      SPB s4             // if not, then jump to step s4
+      UN %E0.2           // if V2 not yet open AND Timer 3 still active
+      U %T3              // the command is in execution
+      BEB                // return
+      U %E0.2            // otherwise, if V2 open AND Timer 3 still active, V3 has correctly reached the state
+      U %T3;
+      R %T3              // Reset timer T3 because no longer necessary
+      L 0                // update step counter to 0
+      T %MB10;
+      S %M3.0            // set bit end of sequence
+      BEB                // return
+      L 60               // otherwise, V1 has not reached the state in time (time-out)
+      T %MB10            // update step counter to 60 (s4: recovery procedure)
+      BEA;
+
+s4:   L 60               // check if the active step is s4
+      L %MB10;
+      <>I;
+      BEB                // otherwise, return
+      CALL %FC20         // recovery procedure
+      L 0                // reset step counter
+      T %MB10;
+      SET                // set end of sequence bit
+      S %M3.0;
